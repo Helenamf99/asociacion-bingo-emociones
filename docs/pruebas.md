@@ -46,4 +46,33 @@ Ejecutadas contra Apache/PHP (`http://127.0.0.1:80`) con `docker compose exec we
 
 ## 4. Verificación en navegador y capturas
 
-Pendiente de capturar las vistas en Google Chrome tras habilitar la depuración remota (`chrome://inspect/#remote-debugging`).
+Capturas realizadas con la aplicación y el servidor en marcha.
+
+| Evidencia | Qué demuestra |
+| --- | --- |
+| [React y selector de emociones](capturas/01-react-catalogo.png) | React carga el catálogo desde PHP, muestra el cartón de ejemplo y deshabilita emociones que no cumplen el mínimo de canciones. |
+| [Cartón PHP/HTML](capturas/02-carton-php.png) | La vista tradicional publica el cartón 3 × 3 con el mismo catálogo y la misma presentación por emociones y temas. |
+| [Respuesta JSON del catálogo](capturas/03-api-catalogo-json.png) | `GET /api/catalogo.php` responde `200` con el contrato `{ok:true,data:[...]}` y 31 canciones activas. |
+| [Error de login](capturas/04-login-error-401.png) | Credenciales incorrectas devuelven `401` y el mensaje visible en React. |
+| [Formulario de registro](capturas/05-formulario-registro.png) | El formulario permite crear una cuenta con datos controlados. |
+| [Sesión activa](capturas/06-sesion-activa.png) | Tras registrar o entrar, React recibe el usuario y el token CSRF. |
+| [Disponibilidad 200](capturas/07-disponibilidad-mix-200.png) | Mix válido con 5 Romanticismo y 4 Enfado. |
+| [Partida creada](capturas/08-partida-creada.png) | Cartón real creado por PHP con ronda 0 y versión 1. |
+| [Marca prematura 422](capturas/09-marca-prematura-422.png) | PHP impide marcar antes de que la canción salga. |
+| [Sorteo ronda 1](capturas/10-sorteo-ronda-1.png) | PHP confirma ronda 1 y React habilita la casilla sorteada. |
+| [Marca válida](capturas/11-marca-valida.png) | PHP confirma una marca y aumenta versión y marcadas. |
+| [Logout](capturas/12-sesion-cerrada.png) | Cierre de sesión visible y botones privados deshabilitados. |
+| [Ruta privada 401](capturas/13-ruta-privada-401.png) | `listar.php` rechaza una petición sin sesión. |
+| [POST 200/422/405](capturas/14-post-disponibilidad-200-422-405.png) | Respuestas HTTP reales de disponibilidad y método. |
+| [Docker](capturas/15-docker-servicios.png) | MariaDB y Apache/PHP en marcha, con `curl` y `pdo_mysql`. |
+| [Reglas PHP](capturas/16-pruebas-reglas-php.png) | Las ocho pruebas puras pasan sin React ni SQL. |
+| [API E2E](capturas/17-pruebas-api-e2e.png) | Las ocho comprobaciones HTTP pasan. |
+| [Build React](capturas/18-react-build.png) | Vite genera la versión compilada sin errores. |
+
+## 5. Orden real de comprobación
+
+1. Arrancar Docker: `docker compose up -d --build`.
+2. Abrir `http://localhost:8093/php/carton.php`.
+3. Abrir `http://localhost:5174`.
+4. Comprobar `GET /api/catalogo.php` en el navegador o en DevTools → Network.
+5. Ejecutar las pruebas unitarias y E2E descritas en las secciones 1 y 2.

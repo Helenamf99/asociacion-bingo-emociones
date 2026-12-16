@@ -93,3 +93,8 @@ docker compose exec web php /var/www/tests/juego_test.php
 # Pruebas HTTP E2E de las 11 rutas de la API, sesiones, CSRF, 409 y aislamiento
 docker compose exec web php /var/www/tests/api_e2e_test.php http://127.0.0.1:80
 ```
+
+## Documentación de entrega
+
+- [Memoria de evidencias y comprobaciones](docs/evidencias-practica.md)
+- [Resumen de pruebas y capturas](docs/pruebas.md)
