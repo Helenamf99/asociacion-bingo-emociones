@@ -270,5 +270,14 @@ $canciones = [
         "emotion_slug" => "esperanza",
         "audio_path" => null,
         "active" => true
+    ],
+        [
+        "id" => 31,
+        "title" => "Just the Way You Are",
+        "artist" => "Bruno Mars",
+        "theme_slug" => "amor",
+        "emotion_slug" => "romanticismo",
+        "audio_path" => null,
+        "active" => true
     ]
 ];
