@@ -1,24 +1,9 @@
 <?php
+declare(strict_types=1);
 
-require_once '/var/www/lib/canciones_prueba.php';
+require_once __DIR__ . '/../../lib/bootstrap.php';
 
-header('Content-Type: application/json; charset=utf-8');
-
-if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-    http_response_code(405);
-
-    echo json_encode([
-        'ok' => false,
-        'error' => [
-            'code' => 'METHOD_NOT_ALLOWED',
-            'message' => 'Metodo no permitido'
-        ]
-    ]);
-
-    exit;
-}
-
-echo json_encode([
-    'ok' => true,
-    'data' => $canciones
-], JSON_UNESCAPED_UNICODE);
+ejecutar_api(function (): void {
+    exigir_metodo('GET');
+    responder_json(obtener_catalogo());
+});
