@@ -1,45 +1,31 @@
-
-import { useState, useEffect } from 'react';
 import Cancion from './Cancion';
-import { obtenerCanciones } from '../lib/api';
 
-function Carton() {
-    const [canciones, setCanciones] = useState([]);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState('');
+export default function Carton({
+  canciones = [],
+  titulo = 'Cartón 3 × 3',
+  enPartida = false,
+  partidaFinalizada = false,
+  ocupada = false,
+  onMarcar,
+}) {
+  const casillas = canciones.slice(0, 9);
 
-    useEffect(() => {
-        obtenerCanciones()
-            .then((datos) => {
-                setCanciones(datos);
-            })
-            .catch((error) => {
-                setError(error.message);
-            })
-            .finally(() => {
-                setCargando(false);
-            });
-    }, []);
-
-    if (cargando) {
-        return <p>Cargando canciones...</p>;
-    }
-
-    if (error) {
-        return <p>Error: {error}</p>;
-    }
-
-    return (
-        <section>
-            <h1>Cartón de bingo musical</h1>
-
-            <div className="carton">
-                {canciones.map((cancion) => (
-                    <Cancion key={cancion.id} cancion={cancion} />
-                ))}
-            </div>
-        </section>
-    );
+  return (
+    <section aria-label={titulo}>
+      <h3>{titulo}</h3>
+      <div className="carton">
+        {casillas.map((cancion, idx) => (
+          <Cancion
+            key={cancion.id ?? `${cancion.cancion_id}-${idx}`}
+            cancion={cancion}
+            indice={idx}
+            enPartida={enPartida}
+            partidaFinalizada={partidaFinalizada}
+            ocupada={ocupada}
+            onMarcar={onMarcar}
+          />
+        ))}
+      </div>
+    </section>
+  );
 }
-
-export default Carton;
